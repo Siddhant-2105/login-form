@@ -1,60 +1,24 @@
-import React, { useState } from "react";
+import React from "react";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import Login from "./components/Login";
+import Signup from "./components/Signup";
 import "./App.css";
 
 function App() {
-  const [formData, setFormData] = useState({
-    email: "",
-    password: ""
-  });
-
-  const [message, setMessage] = useState("");
-
-  // Handle input change
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  // Handle form submit
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    if (formData.email === "" || formData.password === "") {
-      setMessage("Please fill all fields ❗");
-    } else {
-      setMessage("Login Successful ✅");
-      console.log(formData);
-    }
-  };
-
   return (
-    <div className="container">
-      <form className="login-form" onSubmit={handleSubmit}>
-        <h2>Login</h2>
+    <Router>
+      <div className="container">
+        <nav>
+          <Link to="/">Login</Link> |{" "}
+          <Link to="/signup">Create Account</Link>
+        </nav>
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Enter Email"
-          value={formData.email}
-          onChange={handleChange}
-        />
-
-        <input
-          type="password"
-          name="password"
-          placeholder="Enter Password"
-          value={formData.password}
-          onChange={handleChange}
-        />
-
-        <button type="submit">Login</button>
-
-        <p>{message}</p>
-      </form>
-    </div>
+        <Routes>
+          <Route path="/" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+        </Routes>
+      </div>
+    </Router>
   );
 }
 
